@@ -1,6 +1,18 @@
-import { pgTable, text, serial, integer, boolean, timestamp, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, varchar, jsonb, index } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+
+// Session storage table for authentication
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -45,6 +57,30 @@ export const donations = pgTable("donations", {
   status: text("status").default("completed"), // scheduled, completed, cancelled
   createdAt: timestamp("created_at").defaultNow(),
 });
+
+// Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  bloodRequests: many(bloodRequests),
+  donations: many(donations),
+}));
+
+export const bloodRequestsRelations = relations(bloodRequests, ({ one }) => ({
+  requester: one(users, {
+    fields: [bloodRequests.requesterId],
+    references: [users.id],
+  }),
+}));
+
+export const donationsRelations = relations(donations, ({ one }) => ({
+  donor: one(users, {
+    fields: [donations.donorId],
+    references: [users.id],
+  }),
+  request: one(bloodRequests, {
+    fields: [donations.requestId],
+    references: [bloodRequests.id],
+  }),
+}));
 
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,

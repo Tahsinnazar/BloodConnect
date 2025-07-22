@@ -1,4 +1,6 @@
 import { users, bloodRequests, donations, type User, type InsertUser, type BloodRequest, type InsertBloodRequest, type Donation, type InsertDonation } from "@shared/schema";
+import { db } from "./db";
+import { eq, and, desc, ilike } from "drizzle-orm";
 
 export interface IStorage {
   // User operations
@@ -24,127 +26,100 @@ export interface IStorage {
   findCompatibleDonors(bloodType: string, location: string): Promise<User[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private bloodRequests: Map<number, BloodRequest>;
-  private donations: Map<number, Donation>;
-  private currentUserId: number;
-  private currentRequestId: number;
-  private currentDonationId: number;
-
-  constructor() {
-    this.users = new Map();
-    this.bloodRequests = new Map();
-    this.donations = new Map();
-    this.currentUserId = 1;
-    this.currentRequestId = 1;
-    this.currentDonationId = 1;
-  }
-
+export class DatabaseStorage implements IStorage {
   // User operations
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(user => user.email === email);
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentUserId++;
-    const user: User = { 
-      ...insertUser, 
-      id, 
-      createdAt: new Date(),
-      lastDonation: null,
-      isDonor: insertUser.isDonor ?? true,
-      isAvailable: insertUser.isAvailable ?? true
-    };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
   async updateUser(id: number, updates: Partial<User>): Promise<User | undefined> {
-    const user = this.users.get(id);
-    if (!user) return undefined;
-    
-    const updatedUser = { ...user, ...updates };
-    this.users.set(id, updatedUser);
-    return updatedUser;
+    const [user] = await db
+      .update(users)
+      .set(updates)
+      .where(eq(users.id, id))
+      .returning();
+    return user || undefined;
   }
 
   // Blood request operations
   async getBloodRequests(): Promise<BloodRequest[]> {
-    return Array.from(this.bloodRequests.values())
-      .sort((a, b) => {
-        // Sort by urgency first, then by creation date
-        const urgencyOrder = { 'URGENT': 0, 'HIGH': 1, 'MEDIUM': 2, 'LOW': 3 };
-        const urgencyA = urgencyOrder[a.urgency as keyof typeof urgencyOrder] ?? 4;
-        const urgencyB = urgencyOrder[b.urgency as keyof typeof urgencyOrder] ?? 4;
-        
-        if (urgencyA !== urgencyB) return urgencyA - urgencyB;
-        return new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime();
-      });
+    return await db
+      .select()
+      .from(bloodRequests)
+      .orderBy(desc(bloodRequests.createdAt));
   }
 
   async getBloodRequest(id: number): Promise<BloodRequest | undefined> {
-    return this.bloodRequests.get(id);
+    const [request] = await db.select().from(bloodRequests).where(eq(bloodRequests.id, id));
+    return request || undefined;
   }
 
   async createBloodRequest(insertRequest: InsertBloodRequest): Promise<BloodRequest> {
-    const id = this.currentRequestId++;
-    const request: BloodRequest = { 
-      ...insertRequest, 
-      id, 
-      createdAt: new Date(),
-      description: insertRequest.description ?? null,
-      status: insertRequest.status ?? "active"
-    };
-    this.bloodRequests.set(id, request);
+    const [request] = await db
+      .insert(bloodRequests)
+      .values(insertRequest)
+      .returning();
     return request;
   }
 
   async updateBloodRequest(id: number, updates: Partial<BloodRequest>): Promise<BloodRequest | undefined> {
-    const request = this.bloodRequests.get(id);
-    if (!request) return undefined;
-    
-    const updatedRequest = { ...request, ...updates };
-    this.bloodRequests.set(id, updatedRequest);
-    return updatedRequest;
+    const [request] = await db
+      .update(bloodRequests)
+      .set(updates)
+      .where(eq(bloodRequests.id, id))
+      .returning();
+    return request || undefined;
   }
 
   async getRequestsByBloodType(bloodType: string): Promise<BloodRequest[]> {
-    return Array.from(this.bloodRequests.values())
-      .filter(request => request.bloodType === bloodType && request.status === 'active');
+    return await db
+      .select()
+      .from(bloodRequests)
+      .where(and(eq(bloodRequests.bloodType, bloodType), eq(bloodRequests.status, 'active')));
   }
 
   async getRequestsByUrgency(urgency: string): Promise<BloodRequest[]> {
-    return Array.from(this.bloodRequests.values())
-      .filter(request => request.urgency === urgency && request.status === 'active');
+    return await db
+      .select()
+      .from(bloodRequests)
+      .where(and(eq(bloodRequests.urgency, urgency), eq(bloodRequests.status, 'active')));
   }
 
   // Donation operations
   async getDonations(): Promise<Donation[]> {
-    return Array.from(this.donations.values())
-      .sort((a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime());
+    return await db
+      .select()
+      .from(donations)
+      .orderBy(desc(donations.createdAt));
   }
 
   async getDonationsByDonor(donorId: number): Promise<Donation[]> {
-    return Array.from(this.donations.values())
-      .filter(donation => donation.donorId === donorId)
-      .sort((a, b) => new Date(b.donationDate).getTime() - new Date(a.donationDate).getTime());
+    return await db
+      .select()
+      .from(donations)
+      .where(eq(donations.donorId, donorId))
+      .orderBy(desc(donations.donationDate));
   }
 
   async createDonation(insertDonation: InsertDonation): Promise<Donation> {
-    const id = this.currentDonationId++;
-    const donation: Donation = { 
-      ...insertDonation, 
-      id, 
-      createdAt: new Date(),
-      status: insertDonation.status ?? "completed",
-      requestId: insertDonation.requestId ?? null
-    };
-    this.donations.set(id, donation);
+    const [donation] = await db
+      .insert(donations)
+      .values(insertDonation)
+      .returning();
     return donation;
   }
 
@@ -163,14 +138,17 @@ export class MemStorage implements IStorage {
 
     const compatibleBloodTypes = compatibilityMap[bloodType] || [];
     
-    return Array.from(this.users.values())
-      .filter(user => 
-        user.isDonor && 
-        user.isAvailable && 
-        compatibleBloodTypes.includes(user.bloodType) &&
-        user.location.toLowerCase().includes(location.toLowerCase())
+    return await db
+      .select()
+      .from(users)
+      .where(
+        and(
+          eq(users.isDonor, true),
+          eq(users.isAvailable, true),
+          ilike(users.location, `%${location}%`)
+        )
       );
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

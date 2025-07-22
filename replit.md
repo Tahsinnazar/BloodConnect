@@ -2,7 +2,17 @@
 
 ## Overview
 
-LifeBridge is a full-stack blood donation management platform built with React, Express, and TypeScript. The application connects blood donors with those in need through a streamlined request and response system. It features real-time blood request management, donor compatibility matching, and user authentication.
+LifeBridge is a full-stack blood donation management platform built with React, Express, and TypeScript. The application connects blood donors with those in need through a streamlined request and response system. It features real-time blood request management, donor compatibility matching, user authentication, and persistent PostgreSQL database storage.
+
+## Recent Changes
+
+**July 22, 2025**
+- ✅ **Database Integration Completed**: Successfully migrated from in-memory storage to PostgreSQL database
+  - Created database connection with Neon serverless PostgreSQL
+  - Implemented DatabaseStorage class replacing MemStorage
+  - Added sessions table for authentication support
+  - Defined explicit table relations for users, blood_requests, and donations
+  - Pushed schema changes to production database via `npm run db:push`
 
 ## User Preferences
 
@@ -81,7 +91,9 @@ Preferred communication style: Simple, everyday language.
 - All data stored in PostgreSQL via Drizzle ORM
 - Schema-first approach with shared TypeScript types
 - Database migrations managed through Drizzle Kit
-- Currently using in-memory storage for development
+- PostgreSQL database connected via Neon Database with environment variables
+- Database tables: users, blood_requests, donations, sessions
+- Full relational mapping with explicit relations defined
 
 ## External Dependencies
 
