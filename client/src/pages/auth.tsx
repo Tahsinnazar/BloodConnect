@@ -135,7 +135,7 @@ export default function Auth() {
         </div>
 
         {/* Auth Card */}
-        <div className="card-modern p-8">
+        <div className="card-modern p-8 bg-[#fffcfc]">
           {/* Toggle Buttons */}
           <div className="flex rounded-2xl bg-gray-100 p-2 mb-8">
             <button
