@@ -23,7 +23,6 @@ export default function BloodCompatibilityChart() {
                 </div>
                 <div className="text-xs neutral-medium">
                   {isUniversalDonor && <div className="font-semibold text-green-600 mb-1">Universal Donor</div>}
-                  {isUniversalRecipient && <div className="font-semibold text-blue-600 mb-1">Universal Recipient</div>}
                   <div>Can donate to:</div>
                   <div className="font-medium">
                     {isUniversalDonor ? 'All blood types' : compatibleRecipients.join(', ')}
