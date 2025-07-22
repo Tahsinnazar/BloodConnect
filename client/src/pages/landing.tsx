@@ -182,7 +182,7 @@ export default function Landing() {
                 <div className="w-20 h-20 bg-life-green rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
                   <Heart className="text-white" size={32} />
                 </div>
-                <div className="absolute -top-4 -right-4 w-12 h-12 bg-sky-blue rounded-full flex items-center justify-center text-white font-bold">
+                <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold bg-[#c00d37]">
                   3
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Save Lives</h3>
