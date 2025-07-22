@@ -41,7 +41,6 @@ export default function Landing() {
           </div>
         </nav>
       </header>
-
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-secondary opacity-10"></div>
@@ -130,7 +129,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Features Section */}
       <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -169,7 +167,7 @@ export default function Landing() {
                 <div className="w-20 h-20 bg-gradient-secondary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
                   <Zap className="text-white" size={32} />
                 </div>
-                <div className="absolute -top-4 -right-4 w-12 h-12 bg-urgent-orange rounded-full flex items-center justify-center text-white font-bold">
+                <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold bg-[#b50d34]">
                   2
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Smart Matching</h3>
@@ -231,14 +229,12 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Blood Compatibility Chart */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BloodCompatibilityChart />
         </div>
       </section>
-
       {/* Call to Action */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-primary"></div>
@@ -287,7 +283,6 @@ export default function Landing() {
         <div className="absolute bottom-10 right-10 w-24 h-24 bg-white/10 rounded-full"></div>
         <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/5 rounded-full"></div>
       </section>
-
       {/* Footer */}
       <footer className="bg-gray-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
