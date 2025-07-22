@@ -179,7 +179,7 @@ export default function Landing() {
             
             <div className="relative group">
               <div className="card-modern p-8 text-center hover:shadow-xl transition-all duration-300 group-hover:-translate-y-2">
-                <div className="w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg bg-[#208746]">
+                <div className="w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg bg-[#065210]">
                   <Heart className="text-white" size={32} />
                 </div>
                 <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold bg-[#c00d37]">
