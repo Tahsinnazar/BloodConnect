@@ -22,7 +22,7 @@ export default function Landing() {
               <div className="w-12 h-12 bg-gradient-primary rounded-2xl flex items-center justify-center shadow-lg">
                 <Heart className="text-white" size={24} />
               </div>
-              <span className="text-2xl font-bold text-gradient">BloodConnection</span>
+              <span className="text-2xl font-bold text-gradient">LifeBridge</span>
             </div>
             
             <div className="flex items-center space-x-4">

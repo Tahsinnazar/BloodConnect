@@ -124,7 +124,7 @@ export default function Auth() {
           </div>
           <h1 className="text-4xl font-bold text-gray-900 mb-2">
             {isLogin ? "Welcome Back" : "Join"} 
-            <span className="text-gradient"> BloodConnect</span>
+            <span className="text-gradient"> LifeBridge</span>
           </h1>
           <p className="text-xl text-gray-600">
             {isLogin 
@@ -351,7 +351,7 @@ export default function Auth() {
                 className="w-full btn-primary h-14 text-lg font-semibold rounded-xl"
                 disabled={signupMutation.isPending}
               >
-                {signupMutation.isPending ? "Creating Account..." : "Join BloodConnect"}
+                {signupMutation.isPending ? "Creating Account..." : "Join LifeBridge"}
               </Button>
               
               <p className="text-center text-gray-600 text-sm">
