@@ -292,7 +292,7 @@ export default function Landing() {
                 <div className="w-12 h-12 bg-gradient-primary rounded-2xl flex items-center justify-center">
                   <Heart className="text-white" size={20} />
                 </div>
-                <span className="text-2xl font-bold text-gradient">BloodConnect</span>
+                <span className="text-2xl font-bold text-gradient">PulseBridge</span>
               </div>
               <p className="text-gray-300 leading-relaxed">
                 Connecting blood donors with those in need through intelligent matching and real-time coordination. Every donation saves lives.
