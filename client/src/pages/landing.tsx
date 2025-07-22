@@ -22,7 +22,7 @@ export default function Landing() {
               <div className="w-12 h-12 bg-gradient-primary rounded-2xl flex items-center justify-center shadow-lg">
                 <Heart className="text-white" size={24} />
               </div>
-              <span className="text-2xl font-bold text-gradient">PulseBridge</span>
+              <span className="text-2xl font-bold text-gradient">BloodConnection</span>
             </div>
             
             <div className="flex items-center space-x-4">
@@ -284,72 +284,186 @@ export default function Landing() {
         <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/5 rounded-full"></div>
       </section>
       {/* Footer */}
-      <footer className="bg-gray-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid md:grid-cols-4 gap-12">
+      <footer className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-gray-900 to-slate-800">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-gradient-primary blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-blue-500 blur-3xl"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-12">
+            {/* Brand Section */}
+            <div className="lg:col-span-1 space-y-8">
+              <div className="group">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="w-14 h-14 bg-gradient-primary rounded-3xl flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform duration-300">
+                    <Heart className="text-white" size={24} />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                      LifeBridge
+                    </h3>
+                    <p className="text-sm text-gray-400">Connecting Hearts</p>
+                  </div>
+                </div>
+                <p className="text-gray-300 leading-relaxed mb-6">
+                  Connecting blood donors with those in need through intelligent matching and real-time coordination. Every donation saves lives.
+                </p>
+                <div className="flex space-x-3">
+                  <div className="group w-12 h-12 bg-gray-800/50 backdrop-blur-sm rounded-2xl flex items-center justify-center hover:bg-gradient-primary transition-all duration-300 cursor-pointer border border-gray-700/50">
+                    <Heart size={20} className="text-gray-400 group-hover:text-white transition-colors" />
+                  </div>
+                  <div className="group w-12 h-12 bg-gray-800/50 backdrop-blur-sm rounded-2xl flex items-center justify-center hover:bg-gradient-primary transition-all duration-300 cursor-pointer border border-gray-700/50">
+                    <Users size={20} className="text-gray-400 group-hover:text-white transition-colors" />
+                  </div>
+                  <div className="group w-12 h-12 bg-gray-800/50 backdrop-blur-sm rounded-2xl flex items-center justify-center hover:bg-gradient-primary transition-all duration-300 cursor-pointer border border-gray-700/50">
+                    <Globe size={20} className="text-gray-400 group-hover:text-white transition-colors" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* For Donors */}
             <div className="space-y-6">
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 bg-gradient-primary rounded-2xl flex items-center justify-center ml-[3px] mr-[3px] mt-[4px] mb-[4px] pl-[15px] pr-[15px] pt-[16px] pb-[16px]">
-                  <Heart className="text-white" size={20} />
-                </div>
-                <span className="text-2xl font-bold text-gradient">BloodConnection</span>
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="w-2 h-8 bg-gradient-primary rounded-full"></div>
+                <h3 className="text-xl font-bold text-white">For Donors</h3>
               </div>
-              <p className="text-gray-300 leading-relaxed">
-                Connecting blood donors with those in need through intelligent matching and real-time coordination. Every donation saves lives.
-              </p>
-              <div className="flex space-x-4">
-                <div className="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-gradient-primary transition-all cursor-pointer">
-                  <Heart size={18} />
-                </div>
-                <div className="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-gradient-primary transition-all cursor-pointer">
-                  <Users size={18} />
-                </div>
-                <div className="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-gradient-primary transition-all cursor-pointer">
-                  <Globe size={18} />
+              <div className="space-y-4">
+                <Link href="/auth">
+                  <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                    <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-red-400 transition-colors"></div>
+                    <span className="group-hover:translate-x-1 transition-transform">Register as Donor</span>
+                  </div>
+                </Link>
+                <Link href="/requests">
+                  <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                    <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-red-400 transition-colors"></div>
+                    <span className="group-hover:translate-x-1 transition-transform">Find Urgent Requests</span>
+                  </div>
+                </Link>
+                <Link href="/dashboard">
+                  <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                    <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-red-400 transition-colors"></div>
+                    <span className="group-hover:translate-x-1 transition-transform">Donation History</span>
+                  </div>
+                </Link>
+                <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                  <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-red-400 transition-colors"></div>
+                  <span className="group-hover:translate-x-1 transition-transform">Eligibility Checker</span>
                 </div>
               </div>
             </div>
             
-            <div>
-              <h3 className="text-lg font-bold mb-6">For Donors</h3>
+            {/* For Patients */}
+            <div className="space-y-6">
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="w-2 h-8 bg-gradient-to-b from-blue-500 to-blue-600 rounded-full"></div>
+                <h3 className="text-xl font-bold text-white">For Patients</h3>
+              </div>
               <div className="space-y-4">
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Register as Donor</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Find Urgent Requests</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Donation History</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Eligibility Checker</a>
+                <Link href="/create-request">
+                  <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                    <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-blue-400 transition-colors"></div>
+                    <span className="group-hover:translate-x-1 transition-transform">Post Blood Request</span>
+                  </div>
+                </Link>
+                <Link href="/dashboard">
+                  <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                    <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-blue-400 transition-colors"></div>
+                    <span className="group-hover:translate-x-1 transition-transform">Find Compatible Donors</span>
+                  </div>
+                </Link>
+                <Link href="/dashboard">
+                  <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                    <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-blue-400 transition-colors"></div>
+                    <span className="group-hover:translate-x-1 transition-transform">Track Your Request</span>
+                  </div>
+                </Link>
+                <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                  <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-blue-400 transition-colors"></div>
+                  <span className="group-hover:translate-x-1 transition-transform">Emergency Support</span>
+                </div>
               </div>
             </div>
             
-            <div>
-              <h3 className="text-lg font-bold mb-6">For Patients</h3>
-              <div className="space-y-4">
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Post Blood Request</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Find Compatible Donors</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Track Your Request</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Emergency Support</a>
+            {/* Resources */}
+            <div className="space-y-6">
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="w-2 h-8 bg-gradient-to-b from-emerald-500 to-emerald-600 rounded-full"></div>
+                <h3 className="text-xl font-bold text-white">Resources</h3>
               </div>
-            </div>
-            
-            <div>
-              <h3 className="text-lg font-bold mb-6">Resources</h3>
               <div className="space-y-4">
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Blood Compatibility Guide</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Donation FAQ</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Safety Guidelines</a>
-                <a href="#" className="block text-gray-300 hover:text-red-400 transition-colors">Contact Support</a>
+                <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer" onClick={() => document.querySelector('#compatibility-chart')?.scrollIntoView({ behavior: 'smooth' })}>
+                  <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-emerald-400 transition-colors"></div>
+                  <span className="group-hover:translate-x-1 transition-transform">Blood Compatibility Guide</span>
+                </div>
+                <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                  <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-emerald-400 transition-colors"></div>
+                  <span className="group-hover:translate-x-1 transition-transform">Donation FAQ</span>
+                </div>
+                <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                  <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-emerald-400 transition-colors"></div>
+                  <span className="group-hover:translate-x-1 transition-transform">Safety Guidelines</span>
+                </div>
+                <div className="group flex items-center space-x-3 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+                  <div className="w-2 h-2 rounded-full bg-gray-600 group-hover:bg-emerald-400 transition-colors"></div>
+                  <span className="group-hover:translate-x-1 transition-transform">Contact Support</span>
+                </div>
               </div>
             </div>
           </div>
           
-          <div className="border-t border-gray-800 mt-12 pt-8">
-            <div className="flex flex-col md:flex-row justify-between items-center">
-              <div className="text-gray-400 mb-4 md:mb-0">
-                <p>&copy; 2025 BloodConnect. All rights reserved. Saving lives through technology.</p>
+          {/* Bottom Section */}
+          <div className="mt-16 pt-8 border-t border-gray-800/50">
+            <div className="flex flex-col lg:flex-row justify-between items-center space-y-6 lg:space-y-0">
+              <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-8">
+                <div className="text-gray-400">
+                  <p className="flex items-center">
+                    <span>&copy; 2025 LifeBridge. </span>
+                    <span className="ml-1 text-gray-500">All rights reserved.</span>
+                  </p>
+                </div>
+                <div className="flex items-center space-x-2 text-gray-500">
+                  <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                  <span className="text-sm">Saving lives through technology</span>
+                </div>
               </div>
-              <div className="flex items-center space-x-6 text-gray-400">
-                <a href="#" className="hover:text-red-400 transition-colors">Privacy Policy</a>
-                <a href="#" className="hover:text-red-400 transition-colors">Terms of Service</a>
-                <a href="#" className="hover:text-red-400 transition-colors">Cookie Policy</a>
+              
+              <div className="flex items-center space-x-6">
+                <div className="group flex items-center space-x-3 text-gray-400 hover:text-white transition-all duration-300 cursor-pointer">
+                  <Shield size={16} />
+                  <span className="text-sm group-hover:translate-x-0.5 transition-transform">Privacy Policy</span>
+                </div>
+                <div className="group flex items-center space-x-3 text-gray-400 hover:text-white transition-all duration-300 cursor-pointer">
+                  <Award size={16} />
+                  <span className="text-sm group-hover:translate-x-0.5 transition-transform">Terms of Service</span>
+                </div>
+                <div className="group flex items-center space-x-3 text-gray-400 hover:text-white transition-all duration-300 cursor-pointer">
+                  <Clock size={16} />
+                  <span className="text-sm group-hover:translate-x-0.5 transition-transform">Cookie Policy</span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Trust Indicators */}
+            <div className="mt-8 flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-12">
+              <div className="flex items-center space-x-2 text-gray-500">
+                <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                <span className="text-sm font-medium">HIPAA Compliant</span>
+              </div>
+              <div className="flex items-center space-x-2 text-gray-500">
+                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                <span className="text-sm font-medium">WHO Guidelines</span>
+              </div>
+              <div className="flex items-center space-x-2 text-gray-500">
+                <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                <span className="text-sm font-medium">24/7 Support</span>
+              </div>
+              <div className="flex items-center space-x-2 text-gray-500">
+                <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                <span className="text-sm font-medium">Verified Platform</span>
               </div>
             </div>
           </div>
