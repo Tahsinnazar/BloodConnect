@@ -9,14 +9,14 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
+    <header className="glass-effect border-b border-white/20 sticky top-0 z-50">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-medical-red rounded-lg flex items-center justify-center">
-              <Heart className="text-white" size={20} />
+        <div className="flex justify-between items-center h-20">
+          <Link href="/" className="flex items-center space-x-3">
+            <div className="w-12 h-12 bg-gradient-primary rounded-2xl flex items-center justify-center shadow-lg">
+              <Heart className="text-white" size={24} />
             </div>
-            <span className="text-xl font-bold neutral-dark">LifeBridge</span>
+            <span className="text-2xl font-bold text-gradient">BloodConnect</span>
           </Link>
           
           {isAuthenticated && (

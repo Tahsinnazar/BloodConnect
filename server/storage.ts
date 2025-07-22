@@ -56,7 +56,9 @@ export class MemStorage implements IStorage {
       ...insertUser, 
       id, 
       createdAt: new Date(),
-      lastDonation: null 
+      lastDonation: null,
+      isDonor: insertUser.isDonor ?? true,
+      isAvailable: insertUser.isAvailable ?? true
     };
     this.users.set(id, user);
     return user;
@@ -94,7 +96,9 @@ export class MemStorage implements IStorage {
     const request: BloodRequest = { 
       ...insertRequest, 
       id, 
-      createdAt: new Date() 
+      createdAt: new Date(),
+      description: insertRequest.description ?? null,
+      status: insertRequest.status ?? "active"
     };
     this.bloodRequests.set(id, request);
     return request;
@@ -136,7 +140,9 @@ export class MemStorage implements IStorage {
     const donation: Donation = { 
       ...insertDonation, 
       id, 
-      createdAt: new Date() 
+      createdAt: new Date(),
+      status: insertDonation.status ?? "completed",
+      requestId: insertDonation.requestId ?? null
     };
     this.donations.set(id, donation);
     return donation;

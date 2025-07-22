@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/navbar";
 import { useAuth } from "@/App";
 import { Link } from "wouter";
-import { Heart, MapPin, Phone, Clock, Plus } from "lucide-react";
+import { Heart, MapPin, Phone, Clock, Plus, Zap, Users, Award, TrendingUp, Activity, Bell, Calendar, Star, ArrowRight } from "lucide-react";
 import { BloodRequest, Donation } from "@shared/schema";
 import { URGENCY_LEVELS } from "@/lib/constants";
 
@@ -47,7 +47,7 @@ export default function Dashboard() {
     if (!user?.lastDonation) return true;
     const lastDonation = new Date(user.lastDonation);
     const eightWeeksAgo = new Date();
-    eightWeeksAgo.setWeeks(eightWeeksAgo.getWeek() - 8);
+    eightWeeksAgo.setDate(eightWeeksAgo.getDate() - 56); // 8 weeks = 56 days
     return lastDonation < eightWeeksAgo;
   };
 
@@ -55,7 +55,7 @@ export default function Dashboard() {
     if (!user?.lastDonation) return null;
     const lastDonation = new Date(user.lastDonation);
     const nextDate = new Date(lastDonation);
-    nextDate.setWeeks(nextDate.getWeek() + 8);
+    nextDate.setDate(nextDate.getDate() + 56); // 8 weeks = 56 days
     return nextDate;
   };
 
@@ -63,180 +63,308 @@ export default function Dashboard() {
   const livesSaved = totalDonations * 3; // Assuming each donation saves ~3 lives
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-red-50/30">
       <Navbar />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold neutral-dark">Welcome back, {user?.firstName}!</h1>
-          <p className="neutral-medium mt-2">Your personal dashboard for managing donations and requests</p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Hero Section */}
+        <div className="mb-12">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
+                Welcome back, 
+                <span className="text-gradient"> {user?.firstName}!</span>
+              </h1>
+              <p className="text-xl text-gray-600 mt-4">Your impact dashboard - tracking lives saved through donation</p>
+            </div>
+            <div className="hidden md:block">
+              <Link href="/create-request">
+                <Button size="lg" className="btn-primary px-8 py-4 rounded-xl text-lg">
+                  <Plus className="mr-2" size={20} />
+                  Create Request
+                </Button>
+              </Link>
+            </div>
+          </div>
+          
+          {/* Quick Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+            <div className="card-modern p-6 text-center bg-gradient-to-br from-red-500 to-pink-500 text-white">
+              <div className="text-3xl font-bold mb-2">{totalDonations}</div>
+              <div className="text-red-100 text-sm">Total Donations</div>
+            </div>
+            <div className="card-modern p-6 text-center bg-gradient-to-br from-green-500 to-emerald-500 text-white">
+              <div className="text-3xl font-bold mb-2">{livesSaved}</div>
+              <div className="text-green-100 text-sm">Lives Saved</div>
+            </div>
+            <div className="card-modern p-6 text-center bg-gradient-to-br from-blue-500 to-indigo-500 text-white">
+              <div className="text-3xl font-bold mb-2">{compatibleDonors.length}</div>
+              <div className="text-blue-100 text-sm">Compatible Donors</div>
+            </div>
+            <div className="card-modern p-6 text-center bg-gradient-to-br from-purple-500 to-violet-500 text-white">
+              <div className="text-3xl font-bold mb-2">{relevantRequests.length}</div>
+              <div className="text-purple-100 text-sm">Active Matches</div>
+            </div>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Donor Status */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Heart className="text-red-500" size={20} />
-                Donor Status
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className={`border rounded-lg p-4 ${canDonate() ? 'bg-green-50 border-green-200' : 'bg-yellow-50 border-yellow-200'}`}>
-                <div className="flex items-center justify-between">
-                  <span className={`text-sm font-medium ${canDonate() ? 'text-green-700' : 'text-yellow-700'}`}>
-                    {canDonate() ? 'Eligible to Donate' : 'Not Eligible Yet'}
-                  </span>
-                  <Heart className={canDonate() ? 'text-green-500' : 'text-yellow-500'} size={16} />
-                </div>
-                {!canDonate() && nextDonationDate() && (
-                  <p className="text-xs text-yellow-600 mt-1">
-                    Next donation available: {nextDonationDate()?.toLocaleDateString()}
-                  </p>
-                )}
-              </div>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-red-500">{totalDonations}</div>
-                  <div className="text-xs neutral-medium">Total Donations</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-red-500">{livesSaved}</div>
-                  <div className="text-xs neutral-medium">Lives Saved</div>
+          {/* Left Column - Donor Status & Actions */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Donation Eligibility */}
+            <div className="card-modern p-8">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-gray-900">Donation Status</h2>
+                <div className={`px-4 py-2 rounded-full text-sm font-semibold ${canDonate() 
+                  ? 'bg-life-green-light text-life-green' 
+                  : 'bg-urgent-orange-light text-urgent-orange'
+                }`}>
+                  {canDonate() ? 'Ready to Donate' : 'Waiting Period'}
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <h4 className="font-medium neutral-dark">Your Blood Type</h4>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-red-500 text-white rounded-xl flex items-center justify-center mx-auto font-bold text-lg">
-                    {user?.bloodType}
+              {canDonate() ? (
+                <div className="space-y-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-16 h-16 bg-life-green-light rounded-2xl flex items-center justify-center">
+                      <Heart className="text-life-green" size={24} />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-900">You're Eligible!</h3>
+                      <p className="text-gray-600">Your donation could save up to 3 lives today</p>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-6">
+                    <div className="flex items-center space-x-3 mb-4">
+                      <Activity className="text-life-green" size={20} />
+                      <span className="font-semibold text-gray-900">Ready for Impact</span>
+                    </div>
+                    <p className="text-gray-600 mb-6">
+                      Find urgent blood requests in your area and make a direct impact on someone's life.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4">
+                      <Link href="/requests">
+                        <Button className="btn-primary px-6 py-3 rounded-xl">
+                          <Heart className="mr-2" size={18} />
+                          Find Urgent Requests
+                        </Button>
+                      </Link>
+                      <Button variant="outline" className="border-2 border-gray-300 text-gray-700 hover:bg-gray-50 px-6 py-3 rounded-xl">
+                        <MapPin className="mr-2" size={18} />
+                        Nearby Centers
+                      </Button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Nearby Requests */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                <span className="flex items-center gap-2">
-                  <MapPin className="text-red-500" size={20} />
-                  Nearby Requests
-                </span>
+              ) : (
+                <div className="space-y-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-16 h-16 bg-urgent-orange-light rounded-2xl flex items-center justify-center">
+                      <Clock className="text-urgent-orange" size={24} />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-900">Waiting Period Active</h3>
+                      <p className="text-gray-600">You can donate again soon</p>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-2xl p-6">
+                    <div className="flex items-center space-x-3 mb-4">
+                      <Calendar className="text-urgent-orange" size={20} />
+                      <span className="font-semibold text-gray-900">Next Donation Date</span>
+                    </div>
+                    <div className="text-2xl font-bold text-urgent-orange mb-2">
+                      {nextDonationDate()?.toLocaleDateString('en-US', { 
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                      })}
+                    </div>
+                    <p className="text-gray-600 text-sm">
+                      Standard waiting period: 56 days (8 weeks) between whole blood donations
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+            
+            {/* Nearby Requests */}
+            <div className="card-modern p-8">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 flex items-center space-x-3">
+                  <MapPin className="text-red-500" size={24} />
+                  <span>Nearby Requests</span>
+                </h2>
                 <Link href="/requests">
-                  <Button variant="outline" size="sm">View All</Button>
+                  <Button variant="outline" className="border-2 border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-xl">
+                    View All
+                    <ArrowRight className="ml-2" size={16} />
+                  </Button>
                 </Link>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+              </div>
+
               {requestsLoading ? (
-                <div className="space-y-2">
+                <div className="space-y-4">
                   {[1, 2, 3].map(i => (
-                    <div key={i} className="animate-pulse bg-gray-200 rounded h-16" />
+                    <div key={i} className="animate-pulse bg-gray-200 rounded-2xl h-20" />
                   ))}
                 </div>
               ) : relevantRequests.length === 0 ? (
-                <p className="text-center neutral-medium py-4">No matching requests in your area</p>
+                <div className="text-center py-12">
+                  <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <MapPin className="text-gray-400" size={24} />
+                  </div>
+                  <p className="text-gray-600 text-lg">No matching requests in your area</p>
+                  <p className="text-gray-400 text-sm mt-2">Check back later for new requests</p>
+                </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {relevantRequests.map((request) => {
                     const urgencyLevel = URGENCY_LEVELS.find(level => level.value === request.urgency);
                     return (
-                      <div key={request.id} className="border border-gray-200 rounded-lg p-3">
-                        <div className="flex justify-between items-start mb-2">
-                          <span className="font-medium neutral-dark">{request.bloodType} needed</span>
+                      <div key={request.id} className="bg-gradient-to-r from-gray-50 to-white rounded-2xl p-6 border border-gray-200 hover:shadow-md transition-all">
+                        <div className="flex justify-between items-start mb-4">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center text-white font-bold">
+                              {request.bloodType}
+                            </div>
+                            <div>
+                              <h3 className="font-bold text-gray-900">{request.bloodType} Blood Needed</h3>
+                              <p className="text-gray-600 text-sm">{request.quantity} bag{request.quantity !== 1 ? 's' : ''} required</p>
+                            </div>
+                          </div>
                           {urgencyLevel && (
-                            <Badge className={urgencyLevel.color} variant="secondary">
+                            <Badge className={`${urgencyLevel.color} px-3 py-1 rounded-full text-xs font-semibold`}>
                               {urgencyLevel.label}
                             </Badge>
                           )}
                         </div>
-                        <div className="text-sm neutral-medium space-y-1">
-                          <div className="flex items-center gap-1">
-                            <MapPin size={12} />
-                            {request.hospital}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-2 text-gray-600">
+                            <MapPin size={16} />
+                            <span>{request.hospital}</span>
                           </div>
-                          <div>{request.quantity} bag{request.quantity !== 1 ? 's' : ''} needed</div>
+                          <Button className="btn-primary px-6 py-2 rounded-xl">
+                            I Can Help
+                          </Button>
                         </div>
-                        <Button size="sm" className="w-full mt-2 bg-red-500 hover:bg-red-600 text-white">
-                          I Can Help
-                        </Button>
                       </div>
                     );
                   })}
                 </div>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          {/* Quick Actions */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Plus className="text-red-500" size={20} />
-                Quick Actions
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Link href="/create-request">
-                <Button className="w-full bg-red-500 hover:bg-red-600 text-white">
-                  Create Blood Request
-                </Button>
-              </Link>
+          {/* Right Column - Profile & Actions */}
+          <div className="space-y-8">
+            {/* Profile Card */}
+            <div className="card-modern p-8">
+              <div className="text-center mb-6">
+                <div className="w-24 h-24 bg-gradient-primary rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                  <div className="text-2xl font-bold text-white">{user?.bloodType}</div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">{user?.firstName} {user?.lastName}</h3>
+                <p className="text-gray-600">{user?.location}</p>
+              </div>
               
-              <Link href="/requests">
-                <Button variant="outline" className="w-full">
-                  Browse All Requests
-                </Button>
-              </Link>
-
-              <div className="pt-4 border-t">
-                <h4 className="font-medium neutral-dark mb-3">Emergency Contacts</h4>
-                <div className="space-y-2 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Phone size={14} className="text-red-500" />
-                    <span>Emergency: 911</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Phone size={14} className="text-red-500" />
-                    <span>Red Cross: 1-800-RED-CROSS</span>
+              <div className="space-y-4">
+                <div className="bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl p-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-gray-900">Donor Level</span>
+                    <div className="flex items-center space-x-1">
+                      <Star className="text-yellow-500" size={16} />
+                      <span className="font-bold text-gray-900">
+                        {totalDonations < 5 ? 'Bronze' : totalDonations < 15 ? 'Silver' : 'Gold'}
+                      </span>
+                    </div>
                   </div>
                 </div>
+                
+                <div className="space-y-3">
+                  <Link href="/create-request">
+                    <Button className="w-full btn-primary px-4 py-3 rounded-xl text-lg">
+                      <Plus className="mr-2" size={18} />
+                      Create Request
+                    </Button>
+                  </Link>
+                  
+                  <Link href="/requests">
+                    <Button variant="outline" className="w-full border-2 border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-3 rounded-xl">
+                      <MapPin className="mr-2" size={18} />
+                      Browse Requests
+                    </Button>
+                  </Link>
+                </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+
+            {/* Emergency Contacts */}
+            <div className="card-modern p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center space-x-2">
+                <Phone className="text-red-500" size={20} />
+                <span>Emergency Contacts</span>
+              </h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between p-3 bg-red-50 rounded-xl">
+                  <span className="font-medium text-red-700">Emergency</span>
+                  <span className="font-bold text-red-600">911</span>
+                </div>
+                <div className="flex items-center justify-between p-3 bg-blue-50 rounded-xl">
+                  <span className="font-medium text-blue-700">Red Cross</span>
+                  <span className="font-bold text-blue-600">1-800-RED-CROSS</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Achievement Badge */}
+            {totalDonations > 0 && (
+              <div className="card-modern p-6 bg-gradient-to-br from-yellow-50 to-orange-50">
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <Award className="text-white" size={24} />
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">Life Saver!</h3>
+                  <p className="text-gray-600 text-sm">
+                    You've saved {livesSaved} lives through your {totalDonations} donations
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Recent Donations */}
         {myDonations.length > 0 && (
-          <Card className="mt-8">
-            <CardHeader>
-              <CardTitle>Recent Donations</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {myDonations.slice(0, 5).map((donation) => (
-                  <div key={donation.id} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
-                    <div>
-                      <div className="font-medium neutral-dark">
-                        {donation.bloodType} donation at {donation.hospital}
-                      </div>
-                      <div className="text-sm neutral-medium flex items-center gap-1">
-                        <Clock size={12} />
-                        {new Date(donation.donationDate).toLocaleDateString()}
-                      </div>
+          <div className="card-modern p-8 mt-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Recent Donations</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {myDonations.slice(0, 6).map((donation) => (
+                <div key={donation.id} className="bg-gradient-to-r from-gray-50 to-white rounded-2xl p-4 border border-gray-200">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center text-white font-bold text-sm">
+                      {donation.bloodType}
                     </div>
-                    <Badge className={donation.status === 'completed' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}>
+                    <Badge className={donation.status === 'completed' 
+                      ? 'bg-life-green-light text-life-green' 
+                      : 'bg-sky-blue-light text-sky-blue'
+                    }>
                       {donation.status}
                     </Badge>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                  <div className="space-y-2">
+                    <p className="font-medium text-gray-900">{donation.hospital}</p>
+                    <p className="text-gray-600 text-sm flex items-center">
+                      <Clock size={14} className="mr-1" />
+                      {new Date(donation.donationDate).toLocaleDateString()}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </div>

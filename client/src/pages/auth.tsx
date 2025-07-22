@@ -115,87 +115,132 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="w-12 h-12 bg-medical-red rounded-lg flex items-center justify-center">
-              <Heart className="text-white" size={24} />
-            </div>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-red-50/30 flex items-center justify-center p-4">
+      <div className="w-full max-w-lg">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div className="w-16 h-16 bg-gradient-primary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
+            <Heart className="text-white" size={32} />
           </div>
-          <CardTitle className="text-2xl">
-            {isLogin ? "Welcome Back" : "Join LifeBridge"}
-          </CardTitle>
-          <p className="neutral-medium">
-            {isLogin ? "Sign in to your account" : "Create your account to start saving lives"}
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">
+            {isLogin ? "Welcome Back" : "Join"} 
+            <span className="text-gradient"> BloodConnect</span>
+          </h1>
+          <p className="text-xl text-gray-600">
+            {isLogin 
+              ? "Sign in to continue your life-saving journey" 
+              : "Create your account and start saving lives today"
+            }
           </p>
-        </CardHeader>
-        <CardContent className="space-y-6">
+        </div>
+
+        {/* Auth Card */}
+        <div className="card-modern p-8">
+          {/* Toggle Buttons */}
+          <div className="flex rounded-2xl bg-gray-100 p-2 mb-8">
+            <button
+              onClick={() => setIsLogin(true)}
+              className={`flex-1 py-3 px-6 rounded-xl font-semibold transition-all ${
+                isLogin 
+                  ? 'bg-white text-gray-900 shadow-md' 
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              onClick={() => setIsLogin(false)}
+              className={`flex-1 py-3 px-6 rounded-xl font-semibold transition-all ${
+                !isLogin 
+                  ? 'bg-white text-gray-900 shadow-md' 
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Sign Up
+            </button>
+          </div>
           {isLogin ? (
-            <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-4">
-              <div>
-                <Label htmlFor="email">Email Address</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  {...loginForm.register("email")}
-                  className="mt-1"
-                />
-                {loginForm.formState.errors.email && (
-                  <p className="text-sm text-red-600 mt-1">
-                    {loginForm.formState.errors.email.message}
-                  </p>
-                )}
-              </div>
-              
-              <div>
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  {...loginForm.register("password")}
-                  className="mt-1"
-                />
-                {loginForm.formState.errors.password && (
-                  <p className="text-sm text-red-600 mt-1">
-                    {loginForm.formState.errors.password.message}
-                  </p>
-                )}
+            <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-6">
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="email" className="text-gray-700 font-medium">Email Address</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    {...loginForm.register("email")}
+                    className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4 text-lg"
+                    placeholder="Enter your email"
+                  />
+                  {loginForm.formState.errors.email && (
+                    <p className="text-sm text-red-500 mt-2 flex items-center">
+                      {loginForm.formState.errors.email.message}
+                    </p>
+                  )}
+                </div>
+                
+                <div>
+                  <Label htmlFor="password" className="text-gray-700 font-medium">Password</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    {...loginForm.register("password")}
+                    className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4 text-lg"
+                    placeholder="Enter your password"
+                  />
+                  {loginForm.formState.errors.password && (
+                    <p className="text-sm text-red-500 mt-2 flex items-center">
+                      {loginForm.formState.errors.password.message}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full bg-medical-red hover:bg-red-600 text-white"
+                className="w-full btn-primary h-14 text-lg font-semibold rounded-xl"
                 disabled={loginMutation.isPending}
               >
-                {loginMutation.isPending ? "Signing in..." : "Sign In"}
+                {loginMutation.isPending ? "Signing In..." : "Sign In & Save Lives"}
               </Button>
+              
+              <p className="text-center text-gray-600 text-sm">
+                Don't have an account?{" "}
+                <button 
+                  type="button"
+                  onClick={() => setIsLogin(false)}
+                  className="text-red-500 font-semibold hover:text-red-600"
+                >
+                  Sign up here
+                </button>
+              </p>
             </form>
           ) : (
-            <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
+            <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="firstName">First Name</Label>
+                  <Label htmlFor="firstName" className="text-gray-700 font-medium">First Name</Label>
                   <Input
                     id="firstName"
                     {...signupForm.register("firstName")}
-                    className="mt-1"
+                    className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4"
+                    placeholder="John"
                   />
                   {signupForm.formState.errors.firstName && (
-                    <p className="text-sm text-red-600 mt-1">
+                    <p className="text-sm text-red-500 mt-1">
                       {signupForm.formState.errors.firstName.message}
                     </p>
                   )}
                 </div>
                 <div>
-                  <Label htmlFor="lastName">Last Name</Label>
+                  <Label htmlFor="lastName" className="text-gray-700 font-medium">Last Name</Label>
                   <Input
                     id="lastName"
                     {...signupForm.register("lastName")}
-                    className="mt-1"
+                    className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4"
+                    placeholder="Doe"
                   />
                   {signupForm.formState.errors.lastName && (
-                    <p className="text-sm text-red-600 mt-1">
+                    <p className="text-sm text-red-500 mt-1">
                       {signupForm.formState.errors.lastName.message}
                     </p>
                   )}
@@ -303,28 +348,26 @@ export default function Auth() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-medical-red hover:bg-red-600 text-white"
+                className="w-full btn-primary h-14 text-lg font-semibold rounded-xl"
                 disabled={signupMutation.isPending}
               >
-                {signupMutation.isPending ? "Creating Account..." : "Create Account"}
+                {signupMutation.isPending ? "Creating Account..." : "Join BloodConnect"}
               </Button>
+              
+              <p className="text-center text-gray-600 text-sm">
+                Already have an account?{" "}
+                <button 
+                  type="button"
+                  onClick={() => setIsLogin(true)}
+                  className="text-red-500 font-semibold hover:text-red-600"
+                >
+                  Sign in here
+                </button>
+              </p>
             </form>
           )}
-
-          <div className="text-center">
-            <p className="neutral-medium">
-              {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
-              <button
-                type="button"
-                className="text-red-500 hover:text-red-600 font-medium"
-                onClick={() => setIsLogin(!isLogin)}
-              >
-                {isLogin ? "Sign up" : "Sign in"}
-              </button>
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
