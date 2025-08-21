@@ -18,7 +18,7 @@ export default function BloodCompatibilityChart() {
             
             return (
               <div key={bloodType} className="text-center">
-                <div className={`w-16 h-16 ${bloodType.includes('+') ? 'bg-medical-red' : 'bg-coral'} text-white rounded-xl flex items-center justify-center mx-auto mb-2 font-bold text-lg`}>
+                <div className="w-16 h-16 text-white rounded-xl flex items-center justify-center mx-auto mb-2 font-bold text-lg bg-[#c53d5d]">
                   {bloodType}
                 </div>
                 <div className="text-xs neutral-medium">
