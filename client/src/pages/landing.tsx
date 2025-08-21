@@ -60,7 +60,7 @@ export default function Landing() {
                   <span className="text-gray-900">Matters</span>
                 </h1>
                 <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
-                  Connect with compatible blood donors instantly. Our AI-powered platform makes blood donation faster, safer, and more reliable than ever before.
+                  Connect with compatible blood donors instantly. Our AI-powered platform makes blood donation faster, safer, and more easier than ever before.
                 </p>
               </div>
               
@@ -255,7 +255,7 @@ export default function Landing() {
               </Button>
             </Link>
             <Link href="/auth">
-              <Button size="lg" variant="outline" className="border-2 border-white hover:bg-white hover:text-red-500 px-8 py-4 rounded-xl text-lg font-semibold bg-[#ffffff] text-[#f24444]">
+              <Button size="lg" variant="outline" className="h-11 border-2 border-white hover:bg-white hover:text-red-500 px-8 py-4 rounded-xl text-lg font-semibold bg-[#ffffff] text-[#f24444]">
                 Learn More
                 <ArrowRight className="ml-2" size={20} />
               </Button>
