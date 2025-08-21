@@ -124,7 +124,7 @@ export default function Auth() {
           </div>
           <h1 className="text-4xl font-bold text-gray-900 mb-2">
             {isLogin ? "Welcome Back" : "Join"} 
-            <span className="text-gradient"> LifeBridge</span>
+            <span className="text-gradient"> BloodConnect</span>
           </h1>
           <p className="text-xl text-gray-600">
             {isLogin 
@@ -135,7 +135,7 @@ export default function Auth() {
         </div>
 
         {/* Auth Card */}
-        <div className="card-modern p-8 bg-[#fffcfc]">
+        <div className="card-modern p-8">
           {/* Toggle Buttons */}
           <div className="flex rounded-2xl bg-gray-100 p-2 mb-8">
             <button
@@ -222,8 +222,8 @@ export default function Auth() {
                   <Input
                     id="firstName"
                     {...signupForm.register("firstName")}
-                    className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4 bg-[#e3d8d8]"
-                    placeholder="John"
+                    className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4"
+                    placeholder="Tahseen"
                   />
                   {signupForm.formState.errors.firstName && (
                     <p className="text-sm text-red-500 mt-1">
@@ -237,7 +237,7 @@ export default function Auth() {
                     id="lastName"
                     {...signupForm.register("lastName")}
                     className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4"
-                    placeholder="Doe"
+                    placeholder="Pasha"
                   />
                   {signupForm.formState.errors.lastName && (
                     <p className="text-sm text-red-500 mt-1">
@@ -351,7 +351,7 @@ export default function Auth() {
                 className="w-full btn-primary h-14 text-lg font-semibold rounded-xl"
                 disabled={signupMutation.isPending}
               >
-                {signupMutation.isPending ? "Creating Account..." : "Join LifeBridge"}
+                {signupMutation.isPending ? "Creating Account..." : "Join BloodConnect"}
               </Button>
               
               <p className="text-center text-gray-600 text-sm">
