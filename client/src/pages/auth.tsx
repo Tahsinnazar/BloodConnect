@@ -222,7 +222,7 @@ export default function Auth() {
                   <Input
                     id="firstName"
                     {...signupForm.register("firstName")}
-                    className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4 bg-[#e3d8d8]"
+                    className="mt-2 h-12 rounded-xl border-2 border-gray-200 focus:border-red-500 px-4 bg-[#ffffff]"
                     placeholder="Tahseen"
                   />
                   {signupForm.formState.errors.firstName && (
