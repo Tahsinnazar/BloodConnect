@@ -152,7 +152,7 @@ export default function Landing() {
                 <div className="w-20 h-20 bg-gradient-primary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
                   <UserPlus className="text-white" size={32} />
                 </div>
-                <div className="absolute -top-4 -right-4 w-12 h-12 bg-life-green rounded-full flex items-center justify-center text-white font-bold">
+                <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold bg-[#b50d34]">
                   1
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Register Instantly</h3>
