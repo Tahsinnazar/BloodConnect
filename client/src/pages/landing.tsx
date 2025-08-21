@@ -255,7 +255,7 @@ export default function Landing() {
               </Button>
             </Link>
             <Link href="/auth">
-              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-red-500 px-8 py-4 rounded-xl text-lg font-semibold">
+              <Button size="lg" variant="outline" className="border-2 border-white hover:bg-white hover:text-red-500 px-8 py-4 rounded-xl text-lg font-semibold bg-[#ffffff] text-[#f24444]">
                 Learn More
                 <ArrowRight className="ml-2" size={20} />
               </Button>
