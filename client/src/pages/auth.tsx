@@ -92,7 +92,7 @@ export default function Auth() {
     onSuccess: (user) => {
       login(user);
       toast({
-        title: "Welcome to LifeBridge!",
+        title: "Welcome to BloodConnect!",
         description: "Your account has been created successfully.",
       });
       setLocation("/dashboard");

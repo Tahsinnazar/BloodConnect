@@ -1,8 +1,8 @@
-# LifeBridge - Blood Donation Management System
+# BloodConnect - Blood Donation Management System
 
 ## Overview
 
-LifeBridge is a full-stack blood donation management platform built with React, Express, and TypeScript. The application connects blood donors with those in need through a streamlined request and response system. It features real-time blood request management, donor compatibility matching, user authentication, and persistent PostgreSQL database storage.
+BloodConnect is a full-stack blood donation management platform built with React, Express, and TypeScript. The application connects blood donors with those in need through a streamlined request and response system. It features real-time blood request management, donor compatibility matching, user authentication, and persistent PostgreSQL database storage.
 
 ## Recent Changes
 
